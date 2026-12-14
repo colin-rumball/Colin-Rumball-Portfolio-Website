@@ -52,11 +52,13 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     src={TLPAbout}
     alt="screenshot of about page on the loneliness project"
     className="rounded-lg border border-ff-cream"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     src={TLPStory}
     alt="screenshot of about page on the loneliness project"
     className="object-contain"

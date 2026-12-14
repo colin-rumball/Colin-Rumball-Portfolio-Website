@@ -40,24 +40,28 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={HomeImg}
     className="rounded-lg"
     alt="screenshot of the homepage"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={DashboardImg}
     className="rounded-lg"
     alt="screenshot of the data dashboard showing various ratings"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={ChartsImg}
     className="rounded-lg"
     alt="screenshot of the data dashboard showing a few different charts"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={ListsImg}
     className="rounded-lg"
@@ -68,9 +72,6 @@ const Slides = [
 const externalLinks = () => {
   return (
     <div className="flex flex-col">
-      <ArrowLink href={"https://peakratings.tv"} target="_blank">
-        Visit Peak Ratings
-      </ArrowLink>
       <ArrowLink
         href={"https://github.com/colin-rumball/peak-ratings"}
         target="_blank"

@@ -49,36 +49,42 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={PhocusNew}
     className="rounded-lg"
     alt="screenshot of the user creating a new form"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={PhocusCreated}
     className="rounded-lg"
     alt="screenshot of the user's newly created form"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={PhocusDrawerImg}
     className="rounded-lg"
     alt="screenshot of the user's newly created form"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={PhocusSidebarImg}
     className="rounded-lg"
     alt="screenshot of the user's newly created form"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={PhocusSubmit}
     className="rounded-lg"
     alt="screenshot of the user submitting the form"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={PhocusDashboardImg}
     className="rounded-lg"
@@ -89,9 +95,6 @@ const Slides = [
 const externalLinks = () => {
   return (
     <motion.div className="flex flex-col">
-      <ArrowLink href={"https://phocus.studio/"} target="_blank">
-        Visit Phocus Form Builder
-      </ArrowLink>
       <ArrowLink
         href={"https://github.com/colin-rumball/phocus-form-builder"}
         target="_blank"

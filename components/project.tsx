@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
   useCallback,
-  type FC,
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -24,6 +23,7 @@ import { MdOutlineClose } from "react-icons/md";
 import useWindowDimensions from "@/lib/hooks/useWindowDimensions";
 import { Separator } from "./ui/separator";
 import TechDisplay from "./tech-display";
+import LazyVideo from "./lazy-video";
 
 const CloseButton = ({
   thisProjectSelected,
@@ -106,7 +106,7 @@ const AsideContent = ({
   return (
     <aside
       className={cn(
-        "z-10 transition-all",
+        "z-10 transition-[width]",
         !thisProjectSelected && "duration-300 md:w-1/3",
         thisProjectSelected && "w-0 overflow-visible duration-300",
       )}
@@ -132,10 +132,12 @@ const ProjectVideoCarousel = ({
   video,
   slides,
   thisProjectSelected,
+  paused,
 }: {
   video: string;
   slides?: ReactNode[];
   thisProjectSelected: boolean;
+  paused: boolean;
 }) => {
   const [carouselActive, setCarouselActive] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -177,25 +179,18 @@ const ProjectVideoCarousel = ({
       initial="closed"
       animate={thisProjectSelected ? "thisProjectSelected" : "closed"}
       transition={{ duration: 0.1, ease: "easeInOut", delay: 0 }}
-      className={cn(
-        "relative z-20 flex aspect-video w-2/3 flex-grow flex-col transition-all duration-300",
-      )}
+      className={cn("relative z-20 flex aspect-video w-2/3 flex-grow flex-col")}
     >
       <Carousel setApi={setApi} opts={{ active: carouselActive }}>
         <CarouselContent className="items-center">
           <CarouselItem key={video}>
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
+            <LazyVideo
+              src={video}
+              paused={paused}
               className={cn(
-                "w-full rounded-lg",
                 thisProjectSelected && "cursor-grab active:cursor-grabbing",
               )}
-            >
-              <source src={video} type="video/mp4" />
-            </video>
+            />
           </CarouselItem>
           {!!slides &&
             slides.map((slide, i) => (
@@ -283,13 +278,14 @@ const Project = ({ index, opts }: { index: number; opts: ProjectOpts }) => {
   const windowDimensions = useWindowDimensions();
   const noProjectSelected = selectedProject === null;
   const thisProjectSelected = selectedProject === opts.id;
+  const otherProjectSelected = !noProjectSelected && !thisProjectSelected;
   const ref = useRef<HTMLLIElement>(null);
 
-  const [top, setTop] = useState(0);
+  const [offsetY, setOffsetY] = useState(0);
   const setPosition = useCallback(() => {
     if (!ref.current) return;
     const liTop = ref.current.getBoundingClientRect().top;
-    setTop(-liTop + 147);
+    setOffsetY(-liTop + 147);
   }, [ref.current]);
 
   useEffect(() => {
@@ -343,22 +339,16 @@ const Project = ({ index, opts }: { index: number; opts: ProjectOpts }) => {
         delay: 0.7 + 0.25 * index,
       }}
       className={cn(
-        "md:group relative aspect-[16/6] w-full scroll-m-36 transition-all duration-300",
-        "group-hover/list:hover:opacity-100 group-hover/list:hover:blur-0",
+        "md:group relative aspect-[16/6] w-full scroll-m-36 transition-transform duration-300",
         thisProjectSelected &&
-          "pointer-events-none z-selected-project blur-0 md:-translate-y-4",
-        !thisProjectSelected &&
-          "cursor-pointer md:hover:-translate-y-4 md:group-hover/list:opacity-50",
-        noProjectSelected &&
-          !thisProjectSelected &&
-          "md:group-hover/list:blur-sm",
-        !noProjectSelected && !thisProjectSelected && "opacity-50 blur-xl",
+          "pointer-events-none z-selected-project md:-translate-y-4",
+        !thisProjectSelected && "cursor-pointer md:hover:-translate-y-4",
       )}
     >
       <motion.div
-        initial={{ top: 0 }}
+        initial={{ y: 0 }}
         animate={{
-          top: thisProjectSelected ? `${top}px` : "0",
+          y: thisProjectSelected ? offsetY : 0,
         }}
         transition={{
           duration: thisProjectSelected ? 0.5 : 0.25,
@@ -367,8 +357,9 @@ const Project = ({ index, opts }: { index: number; opts: ProjectOpts }) => {
           delay: 0,
         }}
         className={cn(
-          "pointer-events-auto md:absolute",
+          "pointer-events-auto transition-opacity duration-300 md:absolute",
           thisProjectSelected && "z-selected-project",
+          otherProjectSelected && "opacity-50",
         )}
       >
         <ProjectHoveredBackground thisProjectSelected={thisProjectSelected} />
@@ -406,6 +397,7 @@ const Project = ({ index, opts }: { index: number; opts: ProjectOpts }) => {
               thisProjectSelected={thisProjectSelected || showExtendedContent}
               video={opts.video}
               slides={opts.slides}
+              paused={otherProjectSelected}
             />
             <AsideContent
               opts={opts}

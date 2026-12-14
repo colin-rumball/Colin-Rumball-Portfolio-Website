@@ -44,6 +44,7 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={GGCoBackyard}
     className="rounded-lg"
@@ -51,6 +52,7 @@ const Slides = [
   />,
   <div className="flex aspect-video justify-center">
     <Image
+      sizes="(min-width: 768px) 60vw, 100vw"
       src={GGCoGrowKit}
       placeholder="blur"
       alt="picture of a blue oyster grow kit on a shelf"
@@ -59,6 +61,7 @@ const Slides = [
   </div>,
   <div className="flex aspect-video justify-center">
     <Image
+      sizes="(min-width: 768px) 60vw, 100vw"
       src={GGCoChestnut}
       placeholder="blur"
       alt="picture of a cluster of chestnut mushrooms"
@@ -67,6 +70,7 @@ const Slides = [
   </div>,
   <div className="flex aspect-video justify-center">
     <Image
+      sizes="(min-width: 768px) 60vw, 100vw"
       src={GGCoPink}
       placeholder="blur"
       alt="picture of a pink oyster mushroom"
@@ -75,6 +79,7 @@ const Slides = [
   </div>,
   <div className="flex aspect-video justify-center">
     <Image
+      sizes="(min-width: 768px) 60vw, 100vw"
       src={GGCoGolden}
       placeholder="blur"
       alt="picture of a golden oyster mushroom"
@@ -95,7 +100,7 @@ export const GGCoDetails: ProjectOpts = {
   id: "ggco",
   name: "Growing Good Co.",
   jobTitle: "Co-Founder",
-  date: "2020-2023",
+  date: "2021-2024",
   video: "/videos/ggco-logo.mp4",
   foreground: "text-ff-cream",
   foregroundAlt: "text-ggco-yellow",

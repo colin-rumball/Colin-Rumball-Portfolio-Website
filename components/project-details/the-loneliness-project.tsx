@@ -55,11 +55,13 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     src={TLPAbout}
     alt="screenshot of the about page on the loneliness project"
     className="rounded-lg"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     src={TLPStory}
     placeholder="blur"
     alt="screenshot of a story on the loneliness project"
@@ -67,6 +69,7 @@ const Slides = [
   />,
   <div className="flex aspect-video justify-center">
     <Image
+      sizes="(min-width: 768px) 60vw, 100vw"
       src={TLPHome}
       placeholder="blur"
       alt="a screenshot of the homepage on the loneliness project on a phone"
@@ -75,6 +78,7 @@ const Slides = [
   </div>,
   <div className="flex aspect-video justify-center">
     <Image
+      sizes="(min-width: 768px) 60vw, 100vw"
       src={TLPDash}
       placeholder="blur"
       alt="a screenshot of the of the admin dashboard on the loneliness project on a phone"
@@ -83,6 +87,7 @@ const Slides = [
   </div>,
   <div className="flex aspect-video justify-center">
     <Image
+      sizes="(min-width: 768px) 60vw, 100vw"
       src={TLPEdit}
       placeholder="blur"
       alt="a screenshot of the of apartment details edit modal on the loneliness project on a phone"
