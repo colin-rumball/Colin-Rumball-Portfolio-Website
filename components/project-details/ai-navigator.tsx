@@ -75,7 +75,7 @@ const externalLinks = () => {
   return (
     <div className="flex flex-col">
       <ArrowLink
-        href={"https://ainavigator.dieboldnixdorf.com/"}
+        href={"https://diebold-nixdorf-navigator.vercel.app/"}
         target="_blank"
       >
         Visit The AI Navigator

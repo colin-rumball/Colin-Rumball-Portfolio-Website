@@ -72,9 +72,6 @@ const Slides = [
 const externalLinks = () => {
   return (
     <div className="flex flex-col">
-      <ArrowLink href={"https://peakratings.tv"} target="_blank">
-        Visit Peak Ratings
-      </ArrowLink>
       <ArrowLink
         href={"https://github.com/colin-rumball/peak-ratings"}
         target="_blank"

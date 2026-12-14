@@ -95,9 +95,6 @@ const Slides = [
 const externalLinks = () => {
   return (
     <motion.div className="flex flex-col">
-      <ArrowLink href={"https://phocus.studio/"} target="_blank">
-        Visit Phocus Form Builder
-      </ArrowLink>
       <ArrowLink
         href={"https://github.com/colin-rumball/phocus-form-builder"}
         target="_blank"
