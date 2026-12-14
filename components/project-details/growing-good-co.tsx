@@ -95,7 +95,7 @@ export const GGCoDetails: ProjectOpts = {
   id: "ggco",
   name: "Growing Good Co.",
   jobTitle: "Co-Founder",
-  date: "2020-2023",
+  date: "2021-2024",
   video: "/videos/ggco-logo.mp4",
   foreground: "text-ff-cream",
   foregroundAlt: "text-ggco-yellow",
