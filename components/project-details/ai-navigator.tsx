@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LazyVideo from "@/components/lazy-video";
 import DNHomeImg from "@/public/images/ai-navigator/dn-home.jpg";
 import DNLensImg from "@/public/images/ai-navigator/dn-lens.jpg";
 import DNFormImg from "@/public/images/ai-navigator/dn-form.jpg";
@@ -45,23 +46,24 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={DNHomeImg}
     className="rounded-lg"
     alt="screenshot of the homepage of the AI Navigator website"
   />,
   <div className="flex aspect-video justify-center">
-    <video autoPlay muted loop playsInline className="w-full rounded-lg">
-      <source src={"/videos/dn-sun.mp4"} type="video/mp4" />
-    </video>
+    <LazyVideo src="/videos/dn-sun.mp4" />
   </div>,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={DNLensImg}
     className="rounded-lg"
     alt="screenshot of the lens of the AI Navigator website"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={DNFormImg}
     className="rounded-lg"

@@ -71,7 +71,8 @@ const AnimatedProjectBackground = () => {
               clipPath: `circle(110% at 100% ${animYEnter}%)`,
               transition: {
                 type: "spring",
-                stiffness: 25,
+                stiffness: 60,
+                damping: 16,
                 restDelta: 2,
               },
             },
