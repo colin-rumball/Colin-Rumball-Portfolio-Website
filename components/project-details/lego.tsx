@@ -53,21 +53,25 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={LegoPhoneMock1Img}
     alt="Lego Legacy: Heroes Unboxed - fight scene"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={LegoPhoneMock2Img}
     alt="Lego Legacy: Heroes Unboxed - hero collection screen"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={LegoPhoneMock3Img}
     alt="Lego Legacy: Heroes Unboxed - lego diorama screen"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={LegoPhoneMock4Img}
     alt="Lego Legacy: Heroes Unboxed - promo image"

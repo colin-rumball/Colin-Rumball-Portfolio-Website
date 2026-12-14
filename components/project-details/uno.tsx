@@ -34,18 +34,21 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={UnoAppStore1}
     alt="Marketing image for the game Uno & friends"
     className="rounded-lg"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={UnoAppStore2}
     alt="Marketing image for the game Uno & friends"
     className="rounded-lg"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={UnoAppStore3}
     alt="Marketing image for the game Uno & friends"

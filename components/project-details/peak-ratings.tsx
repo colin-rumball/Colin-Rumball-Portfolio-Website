@@ -40,24 +40,28 @@ const LongDescription = () => {
 
 const Slides = [
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={HomeImg}
     className="rounded-lg"
     alt="screenshot of the homepage"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={DashboardImg}
     className="rounded-lg"
     alt="screenshot of the data dashboard showing various ratings"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={ChartsImg}
     className="rounded-lg"
     alt="screenshot of the data dashboard showing a few different charts"
   />,
   <Image
+    sizes="(min-width: 768px) 60vw, 100vw"
     placeholder="blur"
     src={ListsImg}
     className="rounded-lg"
